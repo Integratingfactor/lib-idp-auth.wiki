@@ -9,3 +9,6 @@ Actually a more fundamental question is, **_how will an openid application's aut
 
 ## Adding a custom authentication filter
 It seems like, as per [Section 11.3 Filter Ordering](http://docs.spring.io/spring-security/site/docs/4.0.3.RELEASE/reference/htmlsingle/#filter-ordering) of the Spring security's web security architecture reference, we may have to add our own implementation of an "Authentication processing mechanism" - something akin to [`UsernamePasswordAuthenticationFilter`](http://docs.spring.io/spring-security/site/docs/4.0.1.RELEASE/apidocs/org/springframework/security/web/authentication/UsernamePasswordAuthenticationFilter.html) or any other implementation of [`AbstractAuthenticationProcessingFilter`](http://docs.spring.io/spring-security/site/docs/4.0.1.RELEASE/apidocs/org/springframework/security/web/authentication/AbstractAuthenticationProcessingFilter.html).
+
+**Q: _How to register our own implementation of authentication filter with Spring Security?_**
+**A:** Spring security's `WebSecurityConfigurerAdapter.configure(HttpSecurity http)` can be used to insert our own filter using `HttpSecurity.addFilter(Filter filter)` method.
